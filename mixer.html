@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOXORA | Mixer</title>
+    <link rel="stylesheet" href="mixer.css">
+</head>
+
+<body>
+
+    <header class="mixer-header">
+
+        <a href="studio.html" class="logo">VOXORA</a>
+
+        <span class="page-title">AUDIO MIXER</span>
+
+        <a href="#" id="backToEditor" class="back-btn">
+            Back to Editor
+        </a>
+
+    </header>
+
+    <main class="mixer-main">
+
+        <section class="mixer-intro">
+            <h1>Mix Your Sound</h1>
+            <p>Control the levels of your audio tracks.</p>
+        </section>
+
+        <section class="mixer-board">
+
+            <div class="master-channel">
+
+                <h2>MASTER</h2>
+
+                <div class="volume-control">
+
+                    <label for="masterVolume">
+                        Master Volume
+                    </label>
+
+                    <input
+                        type="range"
+                        id="masterVolume"
+                        min="0"
+                        max="100"
+                        value="80"
+                    >
+
+                    <span id="masterValue">80%</span>
+
+                </div>
+
+            </div>
+
+            <div id="mixerChannels" class="mixer-channels">
+
+                <p class="empty-message">
+                    Loading your audio tracks...
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="mixer.js"></script>
+
+</body>
+</html>

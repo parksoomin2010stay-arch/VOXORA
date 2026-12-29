@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voxora | Online Music Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M5 19v10 M14 12v24 M24 5v38
+                         M34 12v24 M43 19v10"
+                      fill="none" stroke="currentColor"
+                      stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <span>Voxora</span>
+        </div>
+        <a class="tagline" href="index.html"
+   style="color: #8be1ff; text-decoration: none;">
+    ← Back to Home
+</a>
+    </header>
+
+    <main class="studio">
+        <div class="studio-heading">
+            <div>
+                <p class="eyebrow">ONLINE MUSIC STUDIO</p>
+                <h1>Beat Maker</h1>
+            </div>
+            <span class="badge">16 steps</span>
+        </div>
+
+        <div class="controls">
+            <button id="play" class="primary">▶ Play</button>
+            <button id="stop">■ Stop</button>
+            <button id="clear">Clear</button>
+
+            <label class="tempo">
+                BPM
+                <input type="number" id="bpm"
+                       value="120" min="60" max="200">
+            </label>
+        </div>
+
+        <div class="sequencer-scroll">
+            <div id="sequencer"></div>
+        </div>
+
+        <p class="hint">
+            Select the pads to create a beat, then press Play.
+        </p>
+    </main>
+
+</body>
+</html>

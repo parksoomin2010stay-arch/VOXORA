@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voxora | Studio</title>ش
+    <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">VOXORA</a>
+        <a href="index.html" class="back">Home</a>
+    </header>
+
+    <main>
+        <h1>Music Studio</h1>
+        <p class="subtitle">Your music starts here.</p>
+
+        <div class="studio-options">
+
+            <button class="option" id="newProject">
+                <span class="symbol">＋</span>
+                <h2>Create New Project</h2>
+                <p>Start recording and creating music.</p>
+            </button>
+
+            <button class="option" id="importProject">
+                <span class="symbol">♫</span>
+                <h2>Import Audio</h2>
+                <p>Import an audio file to the studio.</p>
+            </button>
+
+            <a href="beat.html" class="option">
+                <span class="symbol">▦</span>
+                <h2>Beat Maker</h2>
+                <p>Create your own beats.</p>
+            </a>
+
+        </div>
+
+        <section class="projects">
+            <h2>My Projects</h2>
+            <div id="projectList"></div>
+        </section>
+
+    </main>
+
+    <input type="file" id="audioFile"
+           accept="audio/*" hidden>
+
+    <dialog id="projectDialog">
+        <h2>New Project</h2>
+
+        <form id="projectForm">
+            <input type="text" id="projectName"
+                   placeholder="Project name" required>
+
+            <div class="actions">
+                <button type="button" id="cancel">Cancel</button>
+                <button type="submit">Create Project</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="studio.js"></script>
+
+</body>
+</html>

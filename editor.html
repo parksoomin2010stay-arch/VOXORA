@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOXORA Studio</title>
+    <link rel="stylesheet" href="editor.css">
+</head>
+
+<body class="editor-page">
+
+<header class="editor-header">
+
+    <div class="logo">
+        <h1>VOXORA</h1>
+        <span>STUDIO</span>
+    </div>
+
+    <div class="project-heading">
+        <span>PROJECT</span>
+        <h2 id="projectName">Untitled Project</h2>
+    </div>
+
+    <div class="header-right">
+        <button id="lyricsBtn">Lyrics</button>
+        <a id="mixerBtn" class="mixer-btn" href="mixer.html">Mixer</a>
+        <button id="effectsBtn">FX</button>
+        <button id="saveBtn">Save Project</button>
+    </div>
+
+</header>
+
+
+<main class="workspace">
+
+    <!-- TOOLBAR -->
+
+    <section class="studio-toolbar">
+
+        <div class="toolbar-heading">
+            <h2>Studio Editor</h2>
+            <p>Create your sound.</p>
+        </div>
+
+        <div class="transport">
+
+            <div class="transport-buttons">
+                <button id="recordBtn">● Record</button>
+                <button id="stopBtn">■ Stop</button>
+                <button id="playBtn">▶ Play</button>
+            </div>
+
+            <div class="track-actions">
+                <button id="importBtn">Import Audio</button>
+                <button id="addTrackBtn">+ Add Track</button>
+                <button id="addSectionBtn">+ Add Section</button>
+            </div>
+
+            <div class="timer-box">
+                <label for="tempoInput">BPM</label>
+                <input id="tempoInput" type="number" min="40" max="240" value="120">
+                <span id="timer">00:00</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TIMELINE -->
+
+    <main class="editor-main">
+
+        <section class="timeline">
+
+            <div class="timeline-header">
+                <span>ARRANGEMENT</span>
+            </div>
+
+            <div class="timeline-viewport" id="timelineViewport">
+
+                <div class="timeline-canvas" id="timelineCanvas">
+
+                    <div class="timeline-ruler-row">
+                        <div class="ruler-track-spacer"></div>
+                        <div class="ruler-area" id="timeRuler"></div>
+                    </div>
+
+                    <div class="section-row">
+                        <div class="section-track-spacer"></div>
+                        <div class="section-area" id="sectionLane"></div>
+                    </div>
+
+                    <div id="tracks"></div>
+
+                    <div id="empty">
+                        <p>No tracks yet</p>
+                        <span>Import audio or create a new track.</span>
+                    </div>
+
+                    <div class="playhead" id="playhead"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FX STUDIO -->
+
+    <aside class="fx-panel" id="fxPanel">
+
+        <div class="fx-header">
+            <div>
+                <span class="fx-tag">VOXORA AUDIO ENGINE</span>
+                <h2>FX STUDIO</h2>
+                <p>Shape your sound.</p>
+            </div>
+
+            <button id="closeFX" class="panel-close">×</button>
+        </div>
+
+        <div class="fx-current-track">
+            <span>SELECTED TRACK</span>
+            <strong id="fxTrackName">No track selected</strong>
+        </div>
+
+        <div class="fx-card-list">
+
+            <button class="fx-card" id="openEQPanel">
+                <span class="fx-card-icon">〰</span>
+                <span class="fx-card-info">
+                    <strong>Custom Equalizer</strong>
+                    <small>Control Bass, Mid and Treble</small>
+                </span>
+                <span class="fx-card-arrow">›</span>
+            </button>
+
+            <button class="fx-card" id="openReverb">
+                <span class="fx-card-icon">◉</span>
+                <span class="fx-card-info">
+                    <strong>Reverb</strong>
+                    <small>Add space and atmosphere</small>
+                </span>
+                <span class="fx-card-arrow">›</span>
+            </button>
+
+            <button class="fx-card" id="openEcho">
+                <span class="fx-card-icon">◎</span>
+                <span class="fx-card-info">
+                    <strong>Echo</strong>
+                    <small>Create repeating sound effects</small>
+                </span>
+                <span class="fx-card-arrow">›</span>
+            </button>
+
+            <!-- AUTO PITCH -->
+
+            <button class="fx-card" id="openAutoPitch">
+                <span class="fx-card-icon">♫</span>
+                <span class="fx-card-info">
+                    <strong>Auto-Pitch</strong>
+                    <small>Vocal pitch correction</small>
+                </span>
+                <span class="fx-card-arrow">›</span>
+            </button>
+
+            <div class="fx-card fx-card-disabled">
+                <span class="fx-card-icon">◈</span>
+                <span class="fx-card-info">
+                    <strong>Compressor</strong>
+                    <small>Coming Soon</small>
+                </span>
+                <span class="fx-coming">SOON</span>
+            </div>
+
+            <div class="fx-card fx-card-disabled">
+                <span class="fx-card-icon">✧</span>
+                <span class="fx-card-info">
+                    <strong>Distortion</strong>
+                    <small>Coming Soon</small>
+                </span>
+                <span class="fx-coming">SOON</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CUSTOM EQUALIZER -->
+
+    <aside class="fx-panel eq-panel" id="eqPanel">
+
+        <div class="fx-header">
+            <div>
+                <span class="fx-tag">VOXORA AUDIO ENGINE</span>
+                <h2>CUSTOM EQUALIZER</h2>
+                <p>Fine-tune your sound.</p>
+            </div>
+
+            <button id="closeEQ" class="panel-close">×</button>
+        </div>
+
+        <div class="eq-track-info">
+            <span>EDITING TRACK</span>
+            <strong id="eqTrackName">No track selected</strong>
+        </div>
+
+        <div class="eq-section">
+
+            <div class="eq-section-heading">
+                <h3>PRESETS</h3>
+                <span>QUICK SOUND PROFILES</span>
+            </div>
+
+            <div class="eq-presets">
+                <button class="eq-preset active" data-eq-preset="flat">Flat</button>
+                <button class="eq-preset" data-eq-preset="bass">Bass Boost</button>
+                <button class="eq-preset" data-eq-preset="treble">Treble Boost</button>
+                <button class="eq-preset" data-eq-preset="vocal">Vocal</button>
+                <button class="eq-preset" data-eq-preset="pop">Pop</button>
+                <button class="eq-preset" data-eq-preset="rock">Rock</button>
+                <button class="eq-preset" data-eq-preset="electronic">Electronic</button>
+            </div>
+
+        </div>
+
+        <div class="eq-section">
+
+            <div class="eq-section-heading">
+                <h3>MANUAL EQUALIZER</h3>
+                <span>−12 dB TO +12 dB</span>
+            </div>
+
+            <div class="eq-control">
+                <div class="eq-heading">
+                    <label for="eqBass">BASS</label>
+                    <span id="eqBassValue">0 dB</span>
+                </div>
+                <input type="range" id="eqBass" min="-12" max="12" step="1" value="0">
+            </div>
+
+            <div class="eq-control">
+                <div class="eq-heading">
+                    <label for="eqMid">MID</label>
+                    <span id="eqMidValue">0 dB</span>
+                </div>
+                <input type="range" id="eqMid" min="-12" max="12" step="1" value="0">
+            </div>
+
+            <div class="eq-control">
+                <div class="eq-heading">
+                    <label for="eqTreble">TREBLE</label>
+                    <span id="eqTrebleValue">0 dB</span>
+                </div>
+                <input type="range" id="eqTreble" min="-12" max="12" step="1" value="0">
+            </div>
+
+        </div>
+
+        <div class="eq-actions">
+            <button id="resetEQ" class="fx-reset-btn">Reset Equalizer</button>
+            <button id="backToFX" class="fx-back-btn">← Back to FX Studio</button>
+        </div>
+
+    </aside>
+
+
+    
+<!-- AUTO PITCH PANEL -->
+
+<aside class="fx-panel autopitch-panel" id="autoPitchPanel">
+
+    <div class="fx-header autopitch-header">
+        <div>
+            <span class="fx-tag">VOXORA VOCAL ENGINE</span>
+            <h2>AUTO-PITCH</h2>
+            <p>Find your perfect sound.</p>
+        </div>
+
+        <button id="closeAutoPitch" class="panel-close">×</button>
+    </div>
+
+    <!-- SELECTED TRACK -->
+
+    <div class="fx-current-track">
+        <span>VOCAL TRACK</span>
+        <strong id="autoPitchTrackName">No track selected</strong>
+    </div>
+
+    <!-- ENABLE -->
+
+    <div class="autopitch-enable">
+        <div>
+            <strong>Auto-Pitch</strong>
+            <small>Vocal tuning engine</small>
+        </div>
+
+        <label class="autopitch-switch">
+            <input type="checkbox" id="autoPitchToggle">
+            <span class="autopitch-slider"></span>
+        </label>
+    </div>
+
+
+    <!-- ROTARY KNOB -->
+
+    <div class="autopitch-main-control">
+
+        <span class="autopitch-overline">PITCH CORRECTION</span>
+
+        <div class="autopitch-knob-area">
+
+            <div class="autopitch-knob" id="autoPitchKnob"
+                role="slider"
+                tabindex="0"
+                aria-label="Pitch correction"
+                aria-valuemin="0"
+                aria-valuemax="200"
+                aria-valuenow="100">
+
+                <div class="autopitch-knob-ring"></div>
+
+                <div class="autopitch-knob-inner">
+                    <span class="autopitch-knob-symbol">♫</span>
+                    <strong id="autoPitchAmountValue">100%</strong>
+                    <small>AMOUNT</small>
+                </div>
+
+                <div class="autopitch-knob-indicator"></div>
+
+            </div>
+
+        </div>
+
+        <input
+            type="range"
+            id="autoPitchAmount"
+            class="autopitch-hidden-range"
+            min="0"
+            max="200"
+            step="1"
+            value="100"
+        >
+
+        <div class="autopitch-knob-labels">
+            <span>SOFT</span>
+            <span>STRONG</span>
+        </div>
+
+        <p class="autopitch-description">
+            Turn the knob to control how strongly your vocals are tuned.
+        </p>
+
+    </div>
+
+    <!-- KEY & SCALE -->
+
+    <div class="autopitch-section">
+
+        <div class="eq-section-heading">
+            <h3>MUSICAL KEY</h3>
+            <span>SONG SETTINGS</span>
+        </div>
+
+        <div class="autopitch-select-row">
+
+            <div class="autopitch-field">
+                <label for="autoPitchKey">KEY</label>
+
+                <select id="autoPitchKey">
+                    <option value="C">C</option>
+                    <option value="C#">C#</option>
+                    <option value="D">D</option>
+                    <option value="D#">D#</option>
+                    <option value="E">E</option>
+                    <option value="F">F</option>
+                    <option value="F#">F#</option>
+                    <option value="G">G</option>
+                    <option value="G#">G#</option>
+                    <option value="A">A</option>
+                    <option value="A#">A#</option>
+                    <option value="B">B</option>
+                </select>
+            </div>
+
+            <div class="autopitch-field">
+                <label for="autoPitchScale">SCALE</label>
+
+                <select id="autoPitchScale">
+                    <option value="major">Major</option>
+                    <option value="minor">Minor</option>
+                    <option value="chromatic">Chromatic</option>
+                </select>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ADVANCED SETTINGS -->
+
+    <details class="autopitch-advanced">
+
+        <summary>
+            <span>Advanced Settings</span>
+            <span class="autopitch-advanced-arrow">⌄</span>
+        </summary>
+
+        <div class="autopitch-advanced-content">
+
+            <div class="eq-control">
+
+                <div class="eq-heading">
+                    <label for="autoPitchSpeed">RETUNE SPEED</label>
+                    <span id="autoPitchSpeedValue">50 ms</span>
+                </div>
+
+                <input
+                    type="range"
+                    id="autoPitchSpeed"
+                    min="0"
+                    max="200"
+                    value="50"
+                >
+
+            </div>
+
+            <div class="eq-control">
+
+                <div class="eq-heading">
+                    <label for="autoPitchHumanize">HUMANIZE</label>
+                    <span id="autoPitchHumanizeValue">30%</span>
+                </div>
+
+                <input
+                    type="range"
+                    id="autoPitchHumanize"
+                    min="0"
+                    max="100"
+                    value="30"
+                >
+
+            </div>
+
+        </div>
+
+    </details>
+
+    <!-- INFO -->
+
+    <div class="autopitch-note">
+        <span>✦</span>
+        <p>
+            Designed for vocal recordings. Select a vocal track
+            to customize your pitch settings.
+        </p>
+    </div>
+
+    <button id="backFromAutoPitch" class="fx-back-btn">
+        ← Back to FX Studio
+    </button>
+
+</aside>
+
+    <!-- REVERB -->
+
+    <aside class="fx-panel" id="reverbPanel">
+
+        <div class="fx-header">
+            <div>
+                <span class="fx-tag">VOXORA AUDIO ENGINE</span>
+                <h2>REVERB</h2>
+                <p>Add space and atmosphere.</p>
+            </div>
+
+            <button id="closeReverb" class="panel-close">×</button>
+        </div>
+
+        <div class="fx-current-track">
+            <span>SELECTED TRACK</span>
+            <strong id="reverbTrackName">No track selected</strong>
+        </div>
+
+        <div class="fx-control-group">
+            <label>
+                <input type="checkbox" id="reverbToggle">
+                Enable Reverb
+            </label>
+        </div>
+
+        <div class="eq-control">
+            <div class="eq-heading">
+                <label for="reverbMix">REVERB MIX</label>
+                <span id="reverbMixValue">35%</span>
+            </div>
+            <input type="range" id="reverbMix" min="0" max="100" value="35">
+        </div>
+
+        <button id="backFromReverb" class="fx-back-btn">
+            ← Back to FX Studio
+        </button>
+
+    </aside>
+
+
+    <!-- ECHO -->
+
+    <aside class="fx-panel" id="echoPanel">
+
+        <div class="fx-header">
+            <div>
+                <span class="fx-tag">VOXORA AUDIO ENGINE</span>
+                <h2>ECHO</h2>
+                <p>Create repeating sound effects.</p>
+            </div>
+
+            <button id="closeEcho" class="panel-close">×</button>
+        </div>
+
+        <div class="fx-current-track">
+            <span>SELECTED TRACK</span>
+            <strong id="echoTrackName">No track selected</strong>
+        </div>
+
+        <div class="fx-control-group">
+            <label>
+                <input type="checkbox" id="echoToggle">
+                Enable Echo
+            </label>
+        </div>
+
+        <div class="eq-control">
+            <div class="eq-heading">
+                <label for="echoTime">ECHO TIME</label>
+                <span id="echoTimeValue">0.30 s</span>
+            </div>
+            <input type="range" id="echoTime" min="0.05" max="1" step="0.05" value="0.3">
+        </div>
+
+        <div class="eq-control">
+            <div class="eq-heading">
+                <label for="echoMix">ECHO MIX</label>
+                <span id="echoMixValue">30%</span>
+            </div>
+            <input type="range" id="echoMix" min="0" max="100" value="30">
+        </div>
+
+        <button id="backFromEcho" class="fx-back-btn">
+            ← Back to FX Studio
+        </button>
+
+    </aside>
+
+
+    <!-- LYRICS -->
+
+    <aside class="lyrics-panel" id="lyricsPanel">
+
+        <div class="lyrics-header">
+            <h2>Lyrics</h2>
+            <button id="closeLyrics">×</button>
+        </div>
+
+        <textarea id="lyrics" placeholder="Write your lyrics here..."></textarea>
+
+        <div class="lyrics-controls">
+            <button id="lyricsDecrease">A−</button>
+            <button id="lyricsIncrease">A+</button>
+        </div>
+
+    </aside>
+
+</main>
+
+
+<!-- AUDIO FILE INPUT -->
+
+<input type="file" id="audioFile" accept="audio/*" hidden>
+
+<script src="editor.js"></script>
+
+</body>
+</html>
